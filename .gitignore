@@ -61,3 +61,8 @@ desktop.ini
 # settings.local.json is machine-specific; worktrees are agent scratch space
 .claude/settings.local.json
 .claude/worktrees/
+
+# ── mise ──────────────────────────────────────────────────────
+# Configuración local de mise (puede traer valores): nunca en el repo
+mise.local.toml
+mise.*.local.toml

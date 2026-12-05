@@ -1,0 +1,10 @@
+# Destinatarios de los secretos cifrados de este repo: la clave única de Miguel (`~/.config/age/clave.txt`), de
+# claves/destinatarios.yml de obrador-estandar; `copier update` mantiene esas líneas. Después de cambiar la lista,
+# `just secretos destinatarios` vuelve a cifrar la clave de datos para la lista nueva.
+# Alguien más que deba descifrar ESTE repo: su clave pública (`age1…`) como otra línea de la lista, al final, y
+# `just secretos destinatarios`. Quitarlo: borra su línea, `just secretos destinatarios` y `just secretos rotar`, y rota
+# en su servicio cada secreto que pudo ver (quitar un destinatario no revoca lo que ya descifró).
+creation_rules:
+  - path_regex: (^|/)secretos(\.[a-z0-9-]+)?\.sops\.yaml$
+    age:
+      - age1uvpjtl6nhs947k95q7yea6c0rw9ys74leyur2d5u4um00hjzyp8qvrx3ju

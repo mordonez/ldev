@@ -1,0 +1,60 @@
+# Hooks de git del Estándar. `just setup` los instala (fuera del recinto de Obrador y de CI).
+# Bloquean solo a los agentes de Obrador (SANDBOX_RUNTIME): rama, formato, mensaje y `just check`. En tu Claude Code o
+# terminal no te frenan; los dos de secretos (gitleaks y cifrados) sí valen para todos: cuestan <1 s y evitan lo irreversible.
+# Saltar el bloqueo de main para un commit concreto: PERMITIR_COMMIT_EN_MAIN=1 git commit …
+
+pre-commit:
+  parallel: true
+  commands:
+    rama:
+      # Los merges («Integrar y subir») y los rebases no pasan por aquí.
+      skip:
+        - merge
+        - rebase
+        - run: test -z "${SANDBOX_RUNTIME:-}"
+      run: |
+        rama="$(git symbolic-ref --short HEAD 2>/dev/null || true)"
+        if [ "$rama" = "main" ] && [ "${PERMITIR_COMMIT_EN_MAIN:-}" != "1" ]; then
+          echo "Commit en main bloqueado: trabaja en una rama (o PERMITIR_COMMIT_EN_MAIN=1)."
+          exit 1
+        fi
+    secretos:
+      run: mise exec -- gitleaks git --pre-commit --redact --staged --no-banner
+    cifrados:
+      # Que un secretos*.sops.yaml descifrado (o un secreto en mise.toml) no llegue a un commit.
+      glob: "{secretos*.sops.yaml,mise.toml,.env.example}"
+      run: mise exec -- just secretos-cifrados
+    formato:
+      # Lo que hacía scripts/git-hooks/pre-commit.mjs: ESLint y Prettier sobre lo staged y tsc al final.
+      skip:
+        - run: test -z "${SANDBOX_RUNTIME:-}"
+      glob: "*.{cts,mts,ts}"
+      run: mise exec -- node scripts/git-hooks/pre-commit.mjs
+
+commit-msg:
+  commands:
+    convencional:
+      skip:
+        - run: test -z "${SANDBOX_RUNTIME:-}"
+      run: |
+        linea="$(head -n1 {1})"
+        if ! printf '%s' "$linea" | grep -Eq '^((feat|fix|perf|revert|docs|refactor|chore|test|build|ci)(\([a-z0-9._/-]+\))?!?: .+|Merge .+|Revert ".+"|(fixup|squash|amend)! .+)$'; then
+          echo "Mensaje no convencional: «$linea»"
+          echo "Forma: tipo(ámbito opcional): descripción. Tipos: feat fix perf revert docs refactor chore test build ci"
+          exit 1
+        fi
+
+pre-push:
+  commands:
+    check:
+      skip:
+        - run: test -z "${SANDBOX_RUNTIME:-}"
+      # Conserva lo que hacía .githooks/pre-push: limpiar las variables GIT_* que git exporta (los tests crean repos
+      # temporales y, con ellas, sus git apuntarían a este repo) y correr verify:push (lint, formato, tipos, tests
+      # unitarios, build y smoke). `just check` va delante: es la puerta del Estándar.
+      run: |
+        for var in $(git rev-parse --local-env-vars); do
+          unset "$var"
+        done
+        mise exec -- just check
+        mise exec -- npm run verify:push

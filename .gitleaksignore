@@ -1,0 +1,8 @@
+# Línea base de gitleaks: una huella (Fingerprint) por línea, con un comentario de por qué no es un secreto.
+
+# Docs de la v0.1.0, ya retirada de HEAD. Es el marcador `-u 'CLIENT_ID:CLIENT_SECRET'` de un ejemplo de curl: no es un secreto.
+192fb03a0abefd9b543407b0712158b721318ff2:docs/resource-migration-pipeline.md:curl-auth-user:189
+# Docs de la v0.1.0, ya retirada de HEAD. Valor con la forma `secret-<uuid>` (la que genera Liferay) en un ejemplo de
+# LIFERAY_CLI_OAUTH2_CLIENT_SECRET. Se trata como ejemplo de un portal local y se deja en la línea base; Miguel debe confirmarlo
+# y, si fuera de un portal real, rotarlo en Liferay (la historia no se reescribe).
+192fb03a0abefd9b543407b0712158b721318ff2:docs/first-run-walkthrough.md:generic-api-key:191

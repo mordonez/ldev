@@ -1,0 +1,6 @@
+# gitleaks del Estándar: las reglas por defecto. Los falsos positivos ya triados van en .gitleaksignore
+# (línea base: `gitleaks git --report-path informe.json` y una huella por línea), nunca aquí.
+title = "Estándar"
+
+[extend]
+useDefault = true
