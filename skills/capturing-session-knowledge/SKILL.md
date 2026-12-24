@@ -87,12 +87,14 @@ Some learnings fail the "helps a fresh agent on this project" test but matter
 more broadly: a shipped skill gave wrong or incomplete guidance, or a
 command's `--help` didn't mention a step that turned out to be required.
 Trapped in one project's `project-learnings.md`, that never reaches `ldev`'s
-maintainer or any other project using the same skill. File it upstream too:
+maintainer or any other project using the same skill.
+
+`mordonez/ldev` is a **public** repository: draft the issue with neutral examples
+instead of hosts, customer or project names, content or credentials. Show the user
+the draft; once they approve it, open the form for them to submit:
 
 ```bash
-gh issue create --repo mordonez/ldev --template skill_feedback.yml --title "[Skill]: <summary>"
+gh issue create --repo mordonez/ldev --web --template skill_feedback.yml --title "[Skill]: <summary>"
 ```
 
-No `gh` access? Tell the user to file it at
-https://github.com/mordonez/ldev/issues/new?template=skill_feedback.yml
-instead of letting the gap disappear into a silent workaround.
+No `gh`? Give the user https://github.com/mordonez/ldev/issues/new?template=skill_feedback.yml
