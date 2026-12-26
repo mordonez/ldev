@@ -259,7 +259,7 @@ function toHeadlessSitePageCustomFieldPayload(raw: unknown): HeadlessSitePageCus
   normalized.name = toStringOrUndefined(record.name);
 
   if (customValue) {
-    normalized.customValue = {...customValue} as HeadlessSitePageCustomValuePayload;
+    normalized.customValue = {...customValue};
   } else {
     delete normalized.customValue;
   }
@@ -343,9 +343,7 @@ function toHeadlessPageElementPayload(raw: unknown): HeadlessPageElementPayload 
 }
 
 function asObject(value: unknown): {[key: string]: unknown} | null {
-  return value && typeof value === 'object' && !Array.isArray(value)
-    ? ({...(value as {[key: string]: unknown})} as {[key: string]: unknown})
-    : null;
+  return value && typeof value === 'object' && !Array.isArray(value) ? {...(value as {[key: string]: unknown})} : null;
 }
 
 function toStringOrUndefined(value: unknown): string | undefined {

@@ -51,8 +51,7 @@ export function toTestRequestBody(body: unknown): string {
 export function createTestFetchImpl(
   handler: (url: string, init?: RequestInit) => Response | Promise<Response>,
 ): FetchLike {
-  return ((input: string | URL | Request, init?: RequestInit) =>
-    Promise.resolve(handler(toTestRequestUrl(input), init))) as FetchLike;
+  return (input: string | URL | Request, init?: RequestInit) => Promise.resolve(handler(toTestRequestUrl(input), init));
 }
 
 export function createStaticTokenClient(overrides?: Partial<TokenResponse>): OAuthTokenClient {

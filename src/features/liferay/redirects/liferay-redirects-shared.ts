@@ -147,7 +147,7 @@ export async function readRedirectMap(file: string): Promise<RedirectMapEntry[]>
 /** JSONWS answers 200 with {exception} for service errors. */
 function expectJsonws<T>(value: unknown, label: string): T {
   if (value && typeof value === 'object' && !Array.isArray(value) && 'exception' in value) {
-    const exception = String((value as {exception: unknown}).exception);
+    const exception = String(value.exception);
     throw LiferayErrors.resourceError(`${label} failed: ${exception.split('.').at(-1) ?? exception}`, {
       details: {exception},
     });

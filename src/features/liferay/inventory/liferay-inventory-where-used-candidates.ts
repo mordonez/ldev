@@ -48,8 +48,7 @@ export type WhereUsedDisplayPageScanOptions = {
 };
 
 type DisplayPageSourceCollectionResult =
-  | {kind: 'collected'; candidates: DisplayPageCandidate[]}
-  | {kind: 'unsupported'};
+  {kind: 'collected'; candidates: DisplayPageCandidate[]} | {kind: 'unsupported'};
 
 const DISPLAY_PAGE_SOURCES: DisplayPageSource[] = [
   {origin: 'headlessStructuredContent', collect: collectHeadlessStructuredContentDisplayPages},

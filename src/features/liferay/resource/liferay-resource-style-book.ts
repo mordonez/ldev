@@ -296,7 +296,7 @@ async function readStyleBookFile(file: string): Promise<StyleBookFile> {
 /** JSONWS answers 200 with {exception} for service errors. */
 function expectJsonws<T>(value: unknown, label: string): T {
   if (value && typeof value === 'object' && !Array.isArray(value) && 'exception' in value) {
-    throw LiferayErrors.resourceError(`${label} failed: ${String((value as {exception: unknown}).exception)}`);
+    throw LiferayErrors.resourceError(`${label} failed: ${String(value.exception)}`);
   }
   return value as T;
 }

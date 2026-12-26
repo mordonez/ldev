@@ -35,8 +35,8 @@ describe('resolveJournalArticleReference', () => {
   });
 
   test('uses structured content key as resolved article id when ref has no articleId', async () => {
-    vi.mocked(fetchStructuredContentById).mockResolvedValue({id: 101, key: 'ART-1', contentStructureId: 301} as never);
-    vi.mocked(fetchLatestJournalArticle).mockResolvedValue({articleId: 'ART-1', uuid: 'uuid-1'} as never);
+    vi.mocked(fetchStructuredContentById).mockResolvedValue({id: 101, key: 'ART-1', contentStructureId: 301});
+    vi.mocked(fetchLatestJournalArticle).mockResolvedValue({articleId: 'ART-1', uuid: 'uuid-1'});
 
     const result = await resolveJournalArticleReference({} as never, {
       articleId: '',
@@ -50,12 +50,12 @@ describe('resolveJournalArticleReference', () => {
   });
 
   test('resolves structured content by article uuid before falling back to article id', async () => {
-    vi.mocked(fetchLatestJournalArticle).mockResolvedValue({articleId: 'ART-1', uuid: 'uuid-1', id: 999} as never);
+    vi.mocked(fetchLatestJournalArticle).mockResolvedValue({articleId: 'ART-1', uuid: 'uuid-1', id: 999});
     vi.mocked(fetchStructuredContentByUuid).mockResolvedValue({
       id: 101,
       key: 'ART-1',
       contentStructureId: 301,
-    } as never);
+    });
 
     const result = await resolveJournalArticleReference({} as never, {articleId: 'ART-1', groupId: 20121});
 
@@ -65,9 +65,9 @@ describe('resolveJournalArticleReference', () => {
   });
 
   test('falls back to article numeric id when uuid does not resolve structured content', async () => {
-    vi.mocked(fetchLatestJournalArticle).mockResolvedValue({articleId: 'ART-1', uuid: 'uuid-1', id: 999} as never);
+    vi.mocked(fetchLatestJournalArticle).mockResolvedValue({articleId: 'ART-1', uuid: 'uuid-1', id: 999});
     vi.mocked(fetchStructuredContentByUuid).mockResolvedValue(null);
-    vi.mocked(fetchStructuredContentById).mockResolvedValue({id: 999, key: 'ART-1', contentStructureId: 301} as never);
+    vi.mocked(fetchStructuredContentById).mockResolvedValue({id: 999, key: 'ART-1', contentStructureId: 301});
 
     const result = await resolveJournalArticleReference({} as never, {articleId: 'ART-1', groupId: 20121});
 

@@ -104,7 +104,7 @@ export const adtImportStrategy: ImportStrategy<AdtLocalData, AdtRemoteData> = {
       name: opts.key,
       data: {
         templateId: String(existing.templateId),
-        templateKey: existing.templateKey as string | undefined,
+        templateKey: existing.templateKey,
         widgetType: existing.widgetType,
         className: existing.className,
       },
