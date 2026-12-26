@@ -25,7 +25,7 @@ ldev --help
 
 Requirements:
 
-- Node.js 22+ (24 recommended)
+- Node.js 22.12+ (24 recommended)
 - Docker and `docker compose`
 - Git
 - [LCP CLI](https://learn.liferay.com/w/dxp/cloud/reference/command-line-tool)

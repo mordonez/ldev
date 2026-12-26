@@ -33,7 +33,7 @@ function makeLayout(overrides: Partial<Layout> = {}): Layout {
     javascript: '',
     typeSettings: '',
     ...overrides,
-  } as Layout;
+  };
 }
 
 // ---------------------------------------------------------------------------

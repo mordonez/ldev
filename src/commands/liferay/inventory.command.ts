@@ -52,7 +52,6 @@ import {
 import {
   formatLiferayInventoryWhereUsed,
   runLiferayInventoryWhereUsed,
-  type WhereUsedResourceType,
 } from '../../features/liferay/inventory/liferay-inventory-where-used.js';
 import {formatLiferayPreflight, runLiferayPreflight} from '../../features/liferay/liferay-preflight.js';
 
@@ -482,7 +481,7 @@ Notes:
         const parsedSiteLimit = options.siteLimit !== undefined ? Number.parseInt(options.siteLimit, 10) : undefined;
 
         return runLiferayInventoryWhereUsed(context.config, {
-          type: options.type as WhereUsedResourceType,
+          type: options.type,
           keys: options.key,
           ...(options.site.length > 0 ? {sites: options.site} : {}),
           excludeSites: options.excludeSite,

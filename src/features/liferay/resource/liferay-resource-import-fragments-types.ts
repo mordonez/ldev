@@ -60,5 +60,4 @@ export type LiferayResourceImportFragmentsAllSitesResult = {
 };
 
 export type LiferayResourceImportFragmentsResult =
-  | LiferayResourceImportFragmentsSingleResult
-  | LiferayResourceImportFragmentsAllSitesResult;
+  LiferayResourceImportFragmentsSingleResult | LiferayResourceImportFragmentsAllSitesResult;

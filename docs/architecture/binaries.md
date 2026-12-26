@@ -38,7 +38,7 @@ export default defineConfig({
 });
 ```
 
-The binary is an ESM module requiring Node.js 22+.
+The binary is an ESM module requiring Node.js 22.12+.
 
 ---
 

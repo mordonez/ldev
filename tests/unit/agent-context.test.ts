@@ -212,5 +212,5 @@ function makeProjectContext(overrides?: Partial<ProjectContext>): ProjectContext
     },
     config: BASE_CONFIG,
     ...overrides,
-  } as ProjectContext;
+  };
 }

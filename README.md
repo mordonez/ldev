@@ -5,7 +5,7 @@
 # ldev
 
 [![npm version](https://img.shields.io/npm/v/@mordonezdev/ldev.svg)](https://www.npmjs.com/package/@mordonezdev/ldev)
-[![Node.js](https://img.shields.io/badge/node-%3E%3D22%20(recommended%2024)-brightgreen)](https://nodejs.org)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D22.12%20(recommended%2024)-brightgreen)](https://nodejs.org)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 **Liferay, scriptable.**
@@ -227,7 +227,7 @@ To try without installing globally:
 npx @mordonezdev/ldev --help
 ```
 
-**Requirements:** Node.js 22+ (24 recommended), Docker + `docker compose`, Git.
+**Requirements:** Node.js 22.12+ (24 recommended), Docker + `docker compose`, Git.
 For LCP-backed flows: [LCP CLI](https://learn.liferay.com/w/dxp/cloud/reference/command-line-tool).
 
 ### Use on an existing Liferay Workspace

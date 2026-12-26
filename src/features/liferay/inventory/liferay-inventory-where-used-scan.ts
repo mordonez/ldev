@@ -215,15 +215,13 @@ export function buildPageMatch(
 function hasDisplayPageRendering(page: Extract<LiferayInventoryPageResult, {pageType: 'displayPage'}>): boolean {
   return (
     page.journalArticles?.some((article) => {
-      const renderedDisplayTemplate = article.renderedContents
-        ?.map((item) => item as Record<string, unknown>)
-        .some(
-          (candidate) =>
-            candidate.markedAsDefault === true &&
-            typeof candidate.contentTemplateName === 'string' &&
-            typeof candidate.renderedContentURL === 'string' &&
-            candidate.renderedContentURL.includes('/rendered-content-by-display-page/'),
-        );
+      const renderedDisplayTemplate = article.renderedContents?.some(
+        (candidate) =>
+          candidate.markedAsDefault === true &&
+          typeof candidate.contentTemplateName === 'string' &&
+          typeof candidate.renderedContentURL === 'string' &&
+          candidate.renderedContentURL.includes('/rendered-content-by-display-page/'),
+      );
 
       return Boolean(
         article.displayPageDefaultTemplate ||

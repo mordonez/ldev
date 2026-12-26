@@ -122,6 +122,13 @@ export default tseslint.config(
       },
     },
   },
+  // Tests assert on mocked methods (expect(gateway.getJson)), which this rule reports as false positives.
+  {
+    files: ['tests/**/*.ts'],
+    rules: {
+      '@typescript-eslint/unbound-method': 'off',
+    },
+  },
   // Architecture: core and features must not depend on the CLI or commands layer
   {
     files: SOURCE_FILES,

@@ -22,11 +22,7 @@ export type EnvContext = {
 };
 
 export type RuntimeStorageKey =
-  | 'postgres-data'
-  | 'liferay-data'
-  | 'liferay-osgi-state'
-  | 'liferay-deploy-cache'
-  | 'elasticsearch-data';
+  'postgres-data' | 'liferay-data' | 'liferay-osgi-state' | 'liferay-deploy-cache' | 'elasticsearch-data';
 
 export type RuntimeStorage = {
   key: RuntimeStorageKey;

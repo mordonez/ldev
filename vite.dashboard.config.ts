@@ -6,14 +6,17 @@ const dashboardClientRoot = resolve(import.meta.dirname, 'src/entrypoints/dashbo
 
 export default defineConfig({
   root: dashboardClientRoot,
-  esbuild: {
-    jsxFactory: 'h',
-    jsxFragment: 'Fragment',
+  oxc: {
+    jsx: {
+      runtime: 'classic',
+      pragma: 'h',
+      pragmaFrag: 'Fragment',
+    },
   },
   build: {
     outDir: resolve(import.meta.dirname, 'dist/dashboard-client'),
     emptyOutDir: true,
-    rollupOptions: {
+    rolldownOptions: {
       input: resolve(dashboardClientRoot, 'index.html'),
     },
   },

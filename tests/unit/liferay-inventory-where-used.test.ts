@@ -77,7 +77,7 @@ describe('validateWhereUsedQuery', () => {
 
 describe('validateWhereUsedScopeOptions', () => {
   test('rejects invalid site-order', () => {
-    expect(() => validateWhereUsedScopeOptions({siteOrder: 'slowest' as never})).toThrow(/--site-order/);
+    expect(() => validateWhereUsedScopeOptions({siteOrder: 'slowest'})).toThrow(/--site-order/);
   });
 
   test('rejects invalid site-limit', () => {

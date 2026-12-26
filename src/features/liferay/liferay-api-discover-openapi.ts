@@ -71,7 +71,7 @@ export function extractEndpoints(document: OpenApiDocument): ApiDiscoverEndpoint
         continue;
       }
 
-      endpoints.push(buildEndpoint(path, method, operation as OpenApiOperationObject, pathLevelParameters));
+      endpoints.push(buildEndpoint(path, method, operation, pathLevelParameters));
     }
   }
 

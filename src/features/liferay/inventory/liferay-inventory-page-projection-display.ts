@@ -134,15 +134,13 @@ function buildDisplayRendering(articleDetails?: JournalArticleSummary) {
     return undefined;
   }
 
-  const derivedDisplayPageTemplate = articleDetails.renderedContents
-    ?.map((item) => item as Record<string, unknown>)
-    .find(
-      (candidate) =>
-        candidate.markedAsDefault === true &&
-        typeof candidate.contentTemplateName === 'string' &&
-        typeof candidate.renderedContentURL === 'string' &&
-        candidate.renderedContentURL.includes('/rendered-content-by-display-page/'),
-    );
+  const derivedDisplayPageTemplate = articleDetails.renderedContents?.find(
+    (candidate) =>
+      candidate.markedAsDefault === true &&
+      typeof candidate.contentTemplateName === 'string' &&
+      typeof candidate.renderedContentURL === 'string' &&
+      candidate.renderedContentURL.includes('/rendered-content-by-display-page/'),
+  );
   const displayPageDefaultTemplate =
     articleDetails.displayPageDefaultTemplate ??
     (derivedDisplayPageTemplate?.contentTemplateName as string | undefined);

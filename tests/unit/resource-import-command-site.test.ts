@@ -5,10 +5,9 @@ import {afterEach, describe, expect, test, vi} from 'vitest';
 import {createTempDir} from '../../src/testing/temp-repo.js';
 
 const capturedCalls: unknown[][] = [];
-type CommandHelpersModule = Record<string, unknown>;
 
 vi.mock('../../src/cli/command-helpers.js', async () => {
-  const actual = (await vi.importActual('../../src/cli/command-helpers.js')) as unknown as CommandHelpersModule;
+  const actual = await vi.importActual('../../src/cli/command-helpers.js');
 
   return {
     ...actual,

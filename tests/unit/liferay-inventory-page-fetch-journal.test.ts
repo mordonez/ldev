@@ -56,7 +56,7 @@ describe('collectLayoutJournalArticles', () => {
       {liferay: {url: 'http://localhost:8080'}} as never,
       {} as never,
       999,
-      pageElement as never,
+      pageElement,
     );
 
     expect(resolveJournalArticleReferenceMock).toHaveBeenCalledTimes(2);
@@ -93,7 +93,7 @@ describe('collectLayoutJournalArticles', () => {
       {liferay: {url: 'http://localhost:8080'}} as never,
       {} as never,
       999,
-      pageElement as never,
+      pageElement,
     );
 
     expect(resolveJournalArticleReferenceMock).toHaveBeenCalledTimes(1);
