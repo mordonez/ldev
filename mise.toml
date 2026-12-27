@@ -1,0 +1,11 @@
+# Versiones fijadas de las herramientas del Proyecto. `just setup` las instala con `mise install`.
+# Sin [env] con secretos: los cifrados se cargan solo con MISE_ENV=secretos (mise.secretos.toml).
+[tools]
+node = "24.23.0"
+just = "1.59.0"
+lefthook = "2.2.4"
+gitleaks = "8.30.1"
+osv-scanner = "2.7.1"
+# Secretos cifrados (secretos.sops.yaml): sops para editarlos, age para crear una clave (age-keygen).
+sops = "3.13.3"
+age = "1.3.2"

@@ -1,0 +1,11 @@
+# Lo escribe Copier: no lo edites a mano. `copier update` lo usa para saber de qué versión del Estándar partir.
+_commit: v0.6.2
+_src_path: gh:mordonez/obrador-estandar
+ci: en_linea
+descripcion: CLI de npm para flujos de desarrollo avanzados con entornos locales de
+    Liferay
+despliegue: ninguno
+e2e: false
+idioma: es
+nombre: ldev
+stack: node-ts
